@@ -1,5 +1,6 @@
 package com.fixmyway.dto.response;
 
+import io.swagger.v3.oas.annotations.media.Schema;
 import lombok.AllArgsConstructor;
 import lombok.Builder;
 import lombok.Data;
@@ -7,19 +8,24 @@ import lombok.NoArgsConstructor;
 
 import java.time.LocalDateTime;
 
+@Schema(description = "Standard API response envelope")
 @Data
 @NoArgsConstructor
 @AllArgsConstructor
 @Builder
 public class ApiResponse<T> {
 
+    @Schema(description = "Whether the request was processed successfully", example = "true")
     @Builder.Default
     private boolean success = true;
 
+    @Schema(description = "Informational or result message", example = "Operation completed successfully")
     private String message;
 
+    @Schema(description = "Response data payload")
     private T data;
 
+    @Schema(description = "Timestamp when response was generated", example = "2026-10-12T10:00:00")
     @Builder.Default
     private LocalDateTime timestamp = LocalDateTime.now();
 
